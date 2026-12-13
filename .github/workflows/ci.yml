@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Tests, lint, format, and frontend build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7 # v6.0.3+ is required for SHA-256 repositories
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libgtk-3-dev \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libmpv-dev \
+            patchelf \
+            rpm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Run React tests
+        run: npm run test:react
+
+      - name: Run Rust tests
+        run: npm run test:rust
+
+      - name: Run React lint
+        run: npm run lint:react
+
+      - name: Run Rust check
+        run: npm run lint:rust
+
+      - name: Run Clippy
+        run: npm run lint:clippy
+
+      - name: Check formatting
+        run: npm run format
+
+      - name: Build frontend
+        run: npm run build

@@ -1,0 +1,70 @@
+import type { AppSettings, LibraryItemsQuery, PlaybackSnapshot } from '../../types/abs';
+
+export const DEFAULT_SHORTCUTS = {
+  shortcutToggleOverlay: 'Alt+Shift+O',
+  shortcutPlayPause: 'Alt+Shift+Space',
+  shortcutSkipBack: 'Alt+Shift+Left',
+  shortcutSkipForward: 'Alt+Shift+Right',
+  shortcutToggleGhost: 'Alt+Shift+G',
+} as const;
+
+export const DEFAULT_SETTINGS: AppSettings = {
+  serverUrl: '',
+  authMode: 'none',
+  username: null,
+  activeLibraryId: null,
+  theme: 'dark',
+  skipBackSec: 15,
+  skipForwardSec: 30,
+  smartRewindSec: 5,
+  progressMode: 'chapter',
+  overlayOpacity: 0.92,
+  overlayDimWhenInactive: true,
+  overlayIdleOpacity: 0.62,
+  overlayX: 28,
+  overlayY: 28,
+  overlayWidth: 430,
+  overlayHeight: 70,
+  overlayVisible: false,
+  overlayClickThrough: false,
+  globalShortcutsEnabled: true,
+  ...DEFAULT_SHORTCUTS,
+  closeToTray: true,
+  volume: 0.85,
+  muted: false,
+  playbackSpeed: 1.0,
+};
+
+export const DEFAULT_PLAYBACK: PlaybackSnapshot = {
+  status: 'idle',
+  error: null,
+  sessionId: null,
+  libraryItemId: null,
+  title: '',
+  authorName: '',
+  seriesName: null,
+  coverUrl: null,
+  localArtUrl: null,
+  currentTime: 0,
+  duration: 0,
+  chapters: [],
+  currentChapterIndex: null,
+  currentChapterTitle: null,
+  currentChapterStart: 0,
+  currentChapterEnd: 0,
+  speed: 1.0,
+  volume: 0.85,
+  muted: false,
+  sleepTimerMode: 'off',
+  sleepTimerRemainingSec: null,
+};
+
+export const DEFAULT_LIBRARY_QUERY: LibraryItemsQuery = {
+  page: 0,
+  limit: 60,
+  search: '',
+  sort: 'title',
+  desc: false,
+  progressFilter: 'all',
+  genreFilter: null,
+};

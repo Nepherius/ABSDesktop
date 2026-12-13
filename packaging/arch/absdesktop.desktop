@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ABSDesktop
+Comment=Native Audiobookshelf Desktop Streaming Client & Overlay HUD
+Exec=absdesktop
+Icon=absdesktop
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=absdesktop
+Keywords=Audiobookshelf;Audiobook;Player;Overlay;

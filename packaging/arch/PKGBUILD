@@ -1,0 +1,29 @@
+pkgname=absdesktop
+pkgver=0.1.2
+pkgrel=1
+pkgdesc="Native Linux desktop streaming client and minimal overlay HUD for Audiobookshelf"
+arch=('x86_64')
+url="https://github.com/Nepherius/ABSDesktop"
+license=('GPL-3.0-only')
+depends=('gtk3' 'webkit2gtk-4.1' 'libayatana-appindicator' 'mpv')
+makedepends=('npm' 'rust' 'cargo')
+source=()
+sha256sums=()
+
+build() {
+  cd "$startdir/../../"
+  # Unset makepkg compiler flags that break bundled rusqlite / C dependencies
+  unset CFLAGS CXXFLAGS LDFLAGS
+  # Install exactly what package-lock.json pins; `tauri build` runs the frontend build itself
+  npm ci --no-audit --no-fund
+  npx tauri build --no-bundle
+}
+
+package() {
+  cd "$startdir/../../"
+  install -Dm755 "src-tauri/target/release/absdesktop" "$pkgdir/usr/bin/absdesktop"
+  install -Dm644 "packaging/arch/absdesktop.desktop" "$pkgdir/usr/share/applications/absdesktop.desktop"
+  install -Dm644 "src-tauri/icons/icon.png" "$pkgdir/usr/share/pixmaps/absdesktop.png"
+  install -Dm644 "src-tauri/icons/icon.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/absdesktop.png"
+  install -Dm644 "src-tauri/icons/128x128.png" "$pkgdir/usr/share/icons/hicolor/128x128/apps/absdesktop.png"
+}
